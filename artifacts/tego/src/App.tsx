@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FaXTwitter, FaTelegram, FaDiscord } from "react-icons/fa6";
+import { FaXTwitter, FaTelegram } from "react-icons/fa6";
 import {
   ChevronLeft,
   ChevronRight,
@@ -457,25 +457,6 @@ function WhitepaperSection() {
 }
 
 function Home() {
-  const [signalState, setSignalState] = useState<"idle" | "showing">("idle");
-  const [signalMessage, setSignalMessage] = useState("");
-
-  const checkSignal = () => {
-    const messages = ["Wait.", "Move now.", "Not the time.", "Stay sharp."];
-    const newMsg = messages[Math.floor(Math.random() * messages.length)];
-    
-    // Quick re-trigger animation if already showing
-    if (signalState === "showing") {
-      setSignalState("idle");
-      setTimeout(() => {
-        setSignalMessage(newMsg);
-        setSignalState("showing");
-      }, 300);
-    } else {
-      setSignalMessage(newMsg);
-      setSignalState("showing");
-    }
-  };
 
   return (
     <div className="relative min-h-screen w-full bg-background text-foreground overflow-hidden">
@@ -565,80 +546,6 @@ function Home() {
         {/* Divider */}
         <div className="w-full h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
 
-        {/* TOKEN INFO */}
-        <motion.section 
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={staggerContainer}
-          className="w-full"
-        >
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <motion.div variants={fadeIn} className="bg-card border border-border rounded-[20px] p-8 text-center transition-all duration-500 hover:border-primary/30 hover:bg-card/80">
-              <div className="text-sm text-muted-foreground mb-2 tracking-wider uppercase font-medium">Total Supply</div>
-              <div className="text-2xl text-white font-bold font-mono">1,000,000,000</div>
-            </motion.div>
-            
-            <motion.div variants={fadeIn} className="bg-card border border-border rounded-[20px] p-8 text-center transition-all duration-500 hover:border-primary/30 hover:bg-card/80">
-              <div className="text-sm text-muted-foreground mb-2 tracking-wider uppercase font-medium">Network</div>
-              <div className="text-2xl text-white font-bold">Ethereum</div>
-            </motion.div>
-            
-            <motion.div variants={fadeIn} className="bg-card border border-border rounded-[20px] p-8 text-center transition-all duration-500 hover:border-primary/30 hover:bg-card/80">
-              <div className="text-sm text-muted-foreground mb-2 tracking-wider uppercase font-medium">Contract</div>
-              <div className="text-2xl text-white font-bold opacity-50">Coming soon</div>
-            </motion.div>
-          </div>
-        </motion.section>
-
-        {/* TEGO SIGNAL */}
-        <motion.section 
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={fadeIn}
-          className="w-full max-w-lg flex flex-col items-center space-y-8"
-        >
-          <div className="text-center space-y-2">
-            <h3 className="text-2xl font-bold text-white tracking-wide">TEGO Signal</h3>
-            <p className="text-muted-foreground text-sm">Tap into the current sentiment.</p>
-          </div>
-          
-          <div className="h-[200px] w-full flex items-center justify-center">
-            <AnimatePresence mode="wait">
-              {signalState === "idle" ? (
-                <motion.button 
-                  key="button"
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  onClick={checkSignal}
-                  className="px-8 py-4 bg-primary text-primary-foreground rounded-2xl font-bold tracking-wide transition-all duration-300 hover:shadow-[0_0_40px_-5px_rgba(255,140,0,0.5)]"
-                >
-                  Check TEGO Signal
-                </motion.button>
-              ) : (
-                <motion.div 
-                  key="card"
-                  initial={{ opacity: 0, scale: 0.8, y: 20 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.8, y: -20 }}
-                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                  onClick={checkSignal}
-                  className="w-full h-full bg-primary/10 border border-primary/50 rounded-3xl flex items-center justify-center cursor-pointer glow-orange-strong backdrop-blur-sm group"
-                >
-                  <span className="text-4xl font-bold text-white tracking-widest text-glow group-hover:scale-105 transition-transform duration-300">
-                    {signalMessage}
-                  </span>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-        </motion.section>
-
-        {/* Divider */}
-        <div className="w-full h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
-
         {/* SOCIALS & FOOTER */}
         <motion.section 
           id="socials"
@@ -667,19 +574,11 @@ function Home() {
             >
               <FaTelegram className="w-8 h-8" />
             </a>
-            <a
-              href="#"
-              aria-label="Discord (coming soon)"
-              className="text-muted-foreground hover:text-primary transition-colors duration-300 hover:drop-shadow-[0_0_15px_rgba(255,140,0,0.8)]"
-            >
-              <FaDiscord className="w-8 h-8" />
-            </a>
           </motion.div>
 
           <motion.div variants={fadeIn} className="flex flex-col items-center gap-4 text-muted-foreground text-sm">
             <img src={tegoLogo} alt="TEGO Logo Small" className="w-8 h-8 opacity-50 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-300" />
             <p>© TEGO 2026</p>
-            <p className="opacity-50">Contract: Coming soon</p>
           </motion.div>
         </motion.section>
 
