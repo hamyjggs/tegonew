@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaXTwitter, FaTelegram, FaDiscord } from "react-icons/fa6";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -9,12 +9,12 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 
 import tegoLogo from "@assets/tego-logo-nobg.png";
-import storyImg1 from "@assets/ChatGPT_Image_Apr_24,_2026,_10_30_49_PM_1777059091342.png";
-import storyImg2 from "@assets/ChatGPT_Image_Apr_24,_2026,_10_30_53_PM_1777059097061.png";
-import storyImg3 from "@assets/ChatGPT_Image_Apr_24,_2026,_10_31_02_PM_1777059103895.png";
-import storyImg4 from "@assets/ChatGPT_Image_Apr_24,_2026,_10_31_09_PM_1777059108911.png";
-import storyImg5 from "@assets/ChatGPT_Image_Apr_24,_2026,_10_31_14_PM_1777059114279.png";
-import storyImg6 from "@assets/ChatGPT_Image_Apr_24,_2026,_10_31_20_PM_1777059117988.png";
+import storyImg1 from "@assets/story/ChatGPT_Image_Apr_24,_2026,_10_30_49_PM_1777059091342.webp";
+import storyImg2 from "@assets/story/ChatGPT_Image_Apr_24,_2026,_10_30_53_PM_1777059097061.webp";
+import storyImg3 from "@assets/story/ChatGPT_Image_Apr_24,_2026,_10_31_02_PM_1777059103895.webp";
+import storyImg4 from "@assets/story/ChatGPT_Image_Apr_24,_2026,_10_31_09_PM_1777059108911.webp";
+import storyImg5 from "@assets/story/ChatGPT_Image_Apr_24,_2026,_10_31_14_PM_1777059114279.webp";
+import storyImg6 from "@assets/story/ChatGPT_Image_Apr_24,_2026,_10_31_20_PM_1777059117988.webp";
 
 const queryClient = new QueryClient();
 
@@ -67,6 +67,13 @@ const storySlides = [
 function StorySection() {
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState(0);
+
+  useEffect(() => {
+    storySlides.forEach((s) => {
+      const img = new Image();
+      img.src = s.image;
+    });
+  }, []);
 
   const paginate = (dir: number) => {
     setDirection(dir);
@@ -124,6 +131,8 @@ function StorySection() {
               <img
                 src={slide.image}
                 alt={slide.title}
+                loading="eager"
+                decoding="async"
                 className="relative w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent pointer-events-none" />
