@@ -7,7 +7,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 
-import tegoLogo from "./assets/tego-logo.png";
+import tegoLogo from "@assets/tXwLms-p_400x400_1777057792474.jpg";
 
 const queryClient = new QueryClient();
 
