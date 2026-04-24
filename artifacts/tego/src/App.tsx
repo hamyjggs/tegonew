@@ -54,7 +54,7 @@ function Home() {
       <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/5 rounded-full blur-[120px] -z-10 pointer-events-none" />
       <div className="fixed bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-secondary/5 rounded-full blur-[100px] -z-10 pointer-events-none" />
 
-      <main className="relative z-10 container mx-auto px-6 pt-4 pb-20 lg:pb-32 flex flex-col items-center justify-center max-w-4xl space-y-32">
+      <main className="relative z-10 container mx-auto px-6 pt-12 pb-20 lg:pb-32 flex flex-col items-center justify-center max-w-4xl space-y-32">
         
         {/* HERO */}
         <motion.section 
