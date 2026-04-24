@@ -224,6 +224,24 @@ function Home() {
       <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/5 rounded-full blur-[120px] -z-10 pointer-events-none" />
       <div className="fixed bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-secondary/5 rounded-full blur-[100px] -z-10 pointer-events-none" />
 
+      {/* Top-left social buttons */}
+      <div className="fixed top-4 left-4 md:top-6 md:left-6 z-50 flex items-center gap-2">
+        <a
+          href="#"
+          aria-label="Telegram"
+          className="w-10 h-10 rounded-full bg-card/70 border border-border backdrop-blur-md flex items-center justify-center text-muted-foreground transition-all duration-300 hover:text-primary hover:border-primary/50 hover:bg-primary/10 hover:-translate-y-0.5 hover:shadow-[0_0_20px_-5px_rgba(255,140,0,0.5)]"
+        >
+          <FaTelegram className="w-4 h-4" />
+        </a>
+        <a
+          href="#"
+          aria-label="X / Twitter"
+          className="w-10 h-10 rounded-full bg-card/70 border border-border backdrop-blur-md flex items-center justify-center text-muted-foreground transition-all duration-300 hover:text-primary hover:border-primary/50 hover:bg-primary/10 hover:-translate-y-0.5 hover:shadow-[0_0_20px_-5px_rgba(255,140,0,0.5)]"
+        >
+          <FaXTwitter className="w-4 h-4" />
+        </a>
+      </div>
+
       <main className="relative z-10 container mx-auto px-6 pt-12 pb-20 lg:pb-32 flex flex-col items-center justify-center max-w-4xl space-y-32">
         
         {/* HERO */}
