@@ -72,24 +72,26 @@ function Home() {
             Built quietly. Moving differently.
           </motion.p>
           
-          <motion.div variants={fadeIn} className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-            <button
-              onClick={() => document.getElementById("whitepaper")?.scrollIntoView({ behavior: "smooth" })}
-              className="px-8 py-4 bg-primary text-primary-foreground rounded-2xl font-bold tracking-wide transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_30px_-5px_rgba(255,140,0,0.6)] active:translate-y-0"
-            >
-              View Whitepaper
-            </button>
+          <motion.div variants={fadeIn} className="flex flex-col items-center gap-4 w-full sm:w-auto">
+            <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+              <button
+                onClick={() => document.getElementById("whitepaper")?.scrollIntoView({ behavior: "smooth" })}
+                className="px-8 py-4 bg-primary text-primary-foreground rounded-2xl font-bold tracking-wide transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_30px_-5px_rgba(255,140,0,0.6)] active:translate-y-0"
+              >
+                View Whitepaper
+              </button>
+              <button
+                onClick={() => document.getElementById("story")?.scrollIntoView({ behavior: "smooth" })}
+                className="px-8 py-4 bg-transparent border border-border text-foreground rounded-2xl font-medium tracking-wide transition-all duration-300 hover:border-primary/50 hover:bg-primary/5 hover:-translate-y-1 active:translate-y-0"
+              >
+                Read the Story
+              </button>
+            </div>
             <button
               onClick={() => document.getElementById("socials")?.scrollIntoView({ behavior: "smooth" })}
-              className="px-8 py-4 bg-transparent border border-border text-foreground rounded-2xl font-medium tracking-wide transition-all duration-300 hover:border-primary/50 hover:bg-primary/5 hover:-translate-y-1 active:translate-y-0"
+              className="px-8 py-4 bg-transparent border border-border text-foreground rounded-2xl font-medium tracking-wide transition-all duration-300 hover:border-primary/50 hover:bg-primary/5 hover:-translate-y-1 active:translate-y-0 w-full sm:w-auto"
             >
               Join Community
-            </button>
-            <button
-              onClick={() => document.getElementById("story")?.scrollIntoView({ behavior: "smooth" })}
-              className="px-8 py-4 bg-transparent border border-border text-foreground rounded-2xl font-medium tracking-wide transition-all duration-300 hover:border-primary/50 hover:bg-primary/5 hover:-translate-y-1 active:translate-y-0"
-            >
-              Read the Story
             </button>
           </motion.div>
         </motion.section>
