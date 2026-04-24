@@ -68,11 +68,7 @@ function Home() {
             <img src={tegoLogo} alt="TEGO Tiger" className="relative w-32 h-32 md:w-40 md:h-40 object-contain drop-shadow-2xl z-10" />
           </motion.div>
           
-          <motion.h1 variants={fadeIn} className="text-6xl md:text-8xl font-black tracking-widest text-white mb-4">
-            TEGO
-          </motion.h1>
-          
-          <motion.p variants={fadeIn} className="text-xl md:text-2xl text-muted-foreground font-light mb-12 tracking-wide">
+          <motion.p variants={fadeIn} className="text-xl md:text-2xl text-muted-foreground font-light mt-4 mb-12 tracking-wide">
             Built quietly. Moving differently.
           </motion.p>
           
