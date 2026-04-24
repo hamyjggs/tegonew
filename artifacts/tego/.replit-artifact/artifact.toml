@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "TEGO"
+version = "1.0.0"
+id = "artifacts/tego"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18475
+
+[services.development]
+run = "pnpm --filter @workspace/tego run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/tego", "run", "build" ]
+publicDir = "artifacts/tego/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18475"
+BASE_PATH = "/"

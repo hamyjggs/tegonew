@@ -1,0 +1,8 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "g90caJ24dpqfdZ_YlwGTr"
+uri = "file://artifacts/tego/src/assets/tego-logo.png"
+type = "image"
+title = "tego tiger mascot logo"
