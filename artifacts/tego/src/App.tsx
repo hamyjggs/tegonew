@@ -452,9 +452,6 @@ function WhitepaperSection() {
         ))}
       </div>
 
-      <div className="text-center mt-10 text-xs text-muted-foreground/70 tracking-wider hidden md:block">
-        Use ← → keys to navigate
-      </div>
     </motion.section>
   );
 }
