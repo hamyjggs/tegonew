@@ -105,10 +105,10 @@ function StorySection() {
     >
       <div className="text-center mb-12">
         <p className="text-sm tracking-[0.3em] text-primary/80 uppercase mb-3 font-medium">
-          The Story
+          TEGO Story
         </p>
         <h2 className="text-3xl md:text-4xl text-white font-display">
-          A quiet journey.
+          Where Inspiration Began
         </h2>
       </div>
 
