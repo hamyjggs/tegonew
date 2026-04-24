@@ -73,11 +73,23 @@ function Home() {
           </motion.p>
           
           <motion.div variants={fadeIn} className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-            <button className="px-8 py-4 bg-primary text-primary-foreground rounded-2xl font-bold tracking-wide transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_30px_-5px_rgba(255,140,0,0.6)] active:translate-y-0">
+            <button
+              onClick={() => document.getElementById("whitepaper")?.scrollIntoView({ behavior: "smooth" })}
+              className="px-8 py-4 bg-primary text-primary-foreground rounded-2xl font-bold tracking-wide transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_30px_-5px_rgba(255,140,0,0.6)] active:translate-y-0"
+            >
               View Whitepaper
             </button>
-            <button className="px-8 py-4 bg-transparent border border-border text-foreground rounded-2xl font-medium tracking-wide transition-all duration-300 hover:border-primary/50 hover:bg-primary/5 hover:-translate-y-1 active:translate-y-0">
+            <button
+              onClick={() => document.getElementById("socials")?.scrollIntoView({ behavior: "smooth" })}
+              className="px-8 py-4 bg-transparent border border-border text-foreground rounded-2xl font-medium tracking-wide transition-all duration-300 hover:border-primary/50 hover:bg-primary/5 hover:-translate-y-1 active:translate-y-0"
+            >
               Join Community
+            </button>
+            <button
+              onClick={() => document.getElementById("story")?.scrollIntoView({ behavior: "smooth" })}
+              className="px-8 py-4 bg-transparent border border-border text-foreground rounded-2xl font-medium tracking-wide transition-all duration-300 hover:border-primary/50 hover:bg-primary/5 hover:-translate-y-1 active:translate-y-0"
+            >
+              Read the Story
             </button>
           </motion.div>
         </motion.section>
@@ -99,7 +111,7 @@ function Home() {
             </p>
           </motion.div>
 
-          <motion.div variants={fadeIn}>
+          <motion.div id="story" variants={fadeIn} className="scroll-mt-24">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-medium text-white leading-tight font-display italic">
               "In a world full of noise, the tiger stays silent. It observes, then moves with precision."
             </h2>
@@ -137,11 +149,12 @@ function Home() {
 
         {/* WHITEPAPER */}
         <motion.section 
+          id="whitepaper"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
           variants={fadeIn}
-          className="w-full flex flex-col items-center justify-center py-10"
+          className="w-full flex flex-col items-center justify-center py-10 scroll-mt-24"
         >
           <button className="px-10 py-5 bg-card border border-primary/20 text-white rounded-2xl font-bold tracking-wide transition-all duration-300 hover:border-primary hover:bg-primary/10 hover:-translate-y-1 hover:shadow-[0_0_40px_-10px_rgba(255,140,0,0.3)] active:translate-y-0 group flex items-center gap-3">
             <span>Download Whitepaper</span>
@@ -204,11 +217,12 @@ function Home() {
 
         {/* SOCIALS & FOOTER */}
         <motion.section 
+          id="socials"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
           variants={staggerContainer}
-          className="w-full flex flex-col items-center pt-10 pb-10 gap-12"
+          className="w-full flex flex-col items-center pt-10 pb-10 gap-12 scroll-mt-24"
         >
           <motion.div variants={fadeIn} className="flex items-center gap-8">
             <a href="#" className="text-muted-foreground hover:text-primary transition-colors duration-300 hover:drop-shadow-[0_0_15px_rgba(255,140,0,0.8)]">
