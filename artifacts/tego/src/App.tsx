@@ -65,7 +65,7 @@ function Home() {
         >
           <motion.div variants={fadeIn} className="relative mb-8 group">
             <div className="absolute inset-0 rounded-full glow-orange-strong opacity-50 blur-xl group-hover:opacity-80 transition-opacity duration-700" />
-            <img src={tegoLogo} alt="TEGO Tiger" className="relative w-32 h-32 md:w-40 md:h-40 object-contain drop-shadow-2xl z-10" />
+            <img src={tegoLogo} alt="TEGO Tiger" className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 object-contain drop-shadow-2xl z-10" />
           </motion.div>
           
           <motion.p variants={fadeIn} className="text-xl md:text-2xl text-muted-foreground font-light mt-4 mb-12 tracking-wide">
