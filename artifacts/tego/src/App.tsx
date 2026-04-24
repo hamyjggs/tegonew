@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaXTwitter, FaTelegram, FaDiscord } from "react-icons/fa6";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Switch, Route, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -23,6 +24,146 @@ const staggerContainer = {
     transition: { staggerChildren: 0.2 }
   }
 };
+
+const storySlides = [
+  {
+    title: "The Beginning",
+    text: "In a quiet place, far from the noise, there was a small tiger named TEGO.\nNot the biggest. Not trying to be.\nBut he had something different: curiosity.",
+  },
+  {
+    title: "The Questions",
+    text: "He kept wondering:\nWhy is everything so complicated?\nWhy is everyone always rushing?\nIt didn't feel right.\nLike something simpler was missing.",
+  },
+  {
+    title: "The Decision",
+    text: "One day, he left.\nNot to prove anything.\nNot to compete.\nJust to see for himself…\nand find his own way.",
+  },
+  {
+    title: "The World",
+    text: "He entered a world full of noise.\nPeople rushing.\nDecisions made in seconds.\nEveryone chasing something.\nAt first… he felt lost.",
+  },
+  {
+    title: "The Change",
+    text: "But he stayed.\nHe explored. He learned. He slowed down.\nThe world didn't get easier—\nbut he became calmer.\nAnd slowly… people noticed.",
+  },
+  {
+    title: "The Community",
+    text: "He wasn't perfect. But he was real.\nPeople gathered around him—\nnot for a goal, but for a feeling.\nA space without pressure.\nA place to just be.\nWhat started alone… became something bigger.\nAnd this is just the beginning.",
+  },
+];
+
+function StorySection() {
+  const [index, setIndex] = useState(0);
+  const [direction, setDirection] = useState(0);
+
+  const paginate = (dir: number) => {
+    setDirection(dir);
+    setIndex((prev) => (prev + dir + storySlides.length) % storySlides.length);
+  };
+
+  const goTo = (i: number) => {
+    setDirection(i > index ? 1 : -1);
+    setIndex(i);
+  };
+
+  const slide = storySlides[index];
+  const isImageRight = index % 2 === 1;
+
+  const slideVariants = {
+    enter: (dir: number) => ({ opacity: 0, x: dir > 0 ? 60 : -60 }),
+    center: { opacity: 1, x: 0 },
+    exit: (dir: number) => ({ opacity: 0, x: dir > 0 ? -60 : 60 }),
+  };
+
+  return (
+    <motion.section
+      id="story"
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, margin: "-100px" }}
+      variants={fadeIn}
+      className="w-full scroll-mt-24"
+    >
+      <div className="text-center mb-12">
+        <p className="text-sm tracking-[0.3em] text-primary/80 uppercase mb-3 font-medium">
+          The Story
+        </p>
+        <h2 className="text-3xl md:text-4xl text-white font-display">
+          A quiet journey.
+        </h2>
+      </div>
+
+      <div className="relative bg-card/40 border border-border rounded-3xl p-6 md:p-10 backdrop-blur-sm overflow-hidden min-h-[460px] md:min-h-[420px]">
+        <AnimatePresence mode="wait" custom={direction}>
+          <motion.div
+            key={index}
+            custom={direction}
+            variants={slideVariants}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            className={`grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center ${
+              isImageRight ? "md:[&>*:first-child]:order-2" : ""
+            }`}
+          >
+            <div className="relative aspect-square w-full max-w-sm mx-auto rounded-2xl overflow-hidden border border-primary/10 bg-gradient-to-br from-primary/10 via-background to-secondary/10 flex items-center justify-center">
+              <div className="absolute inset-0 bg-noise opacity-30 mix-blend-overlay" />
+              <div className="absolute -inset-10 bg-primary/10 blur-3xl rounded-full" />
+              <span className="relative text-7xl md:text-8xl font-bold text-primary/30 font-display select-none">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+            </div>
+
+            <div className="text-center md:text-left space-y-5">
+              <div>
+                <span className="text-xs tracking-[0.25em] text-muted-foreground uppercase">
+                  Chapter {index + 1} / {storySlides.length}
+                </span>
+                <h3 className="text-2xl md:text-3xl font-bold text-white mt-2 font-display">
+                  {slide.title}
+                </h3>
+              </div>
+              <p className="text-base md:text-lg text-muted-foreground leading-relaxed whitespace-pre-line">
+                {slide.text}
+              </p>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+
+        <button
+          aria-label="Previous chapter"
+          onClick={() => paginate(-1)}
+          className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-background/60 border border-border text-foreground flex items-center justify-center transition-all duration-300 hover:border-primary/50 hover:bg-primary/10 hover:text-primary backdrop-blur-md"
+        >
+          <ChevronLeft className="w-5 h-5" />
+        </button>
+        <button
+          aria-label="Next chapter"
+          onClick={() => paginate(1)}
+          className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-background/60 border border-border text-foreground flex items-center justify-center transition-all duration-300 hover:border-primary/50 hover:bg-primary/10 hover:text-primary backdrop-blur-md"
+        >
+          <ChevronRight className="w-5 h-5" />
+        </button>
+      </div>
+
+      <div className="flex items-center justify-center gap-2 mt-8">
+        {storySlides.map((_, i) => (
+          <button
+            key={i}
+            aria-label={`Go to chapter ${i + 1}`}
+            onClick={() => goTo(i)}
+            className={`h-1.5 rounded-full transition-all duration-300 ${
+              i === index
+                ? "w-8 bg-primary shadow-[0_0_10px_rgba(255,140,0,0.6)]"
+                : "w-2 bg-border hover:bg-muted-foreground"
+            }`}
+          />
+        ))}
+      </div>
+    </motion.section>
+  );
+}
 
 function Home() {
   const [signalState, setSignalState] = useState<"idle" | "showing">("idle");
@@ -99,26 +240,8 @@ function Home() {
         {/* Divider */}
         <div className="w-full h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
 
-        {/* ABOUT & STORY */}
-        <motion.section 
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={staggerContainer}
-          className="text-center space-y-20 w-full max-w-2xl"
-        >
-          <motion.div variants={fadeIn}>
-            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
-              TEGO is a community-driven crypto project focused on long-term direction. No hype. No empty promises.
-            </p>
-          </motion.div>
-
-          <motion.div id="story" variants={fadeIn} className="scroll-mt-24">
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-medium text-white leading-tight font-display italic">
-              "In a world full of noise, the tiger stays silent. It observes, then moves with precision."
-            </h2>
-          </motion.div>
-        </motion.section>
+        {/* STORY CAROUSEL */}
+        <StorySection />
 
         {/* Divider */}
         <div className="w-full h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />

@@ -1,0 +1,98 @@
+Create a "Story Section" for a crypto website called TEGO.
+
+The section should display a story divided into 6 steps (slides).
+Each step contains:
+- A short paragraph of text
+- A matching image
+
+Layout:
+- Image on one side (left or right)
+- Text on the other side
+- Clean, centered, modern design
+
+Functionality:
+- Show ONLY one section at a time
+- Add navigation arrows:
+  - Left arrow (previous)
+  - Right arrow (next)
+- Add smooth transition animation between sections (fade or slide)
+
+Extra:
+- Add small dots or progress indicators under the section (to show step 1–6)
+- Add subtle animation when switching (not too fast)
+
+Content:
+
+Slide 1:
+Title: The Beginning
+Text:
+"In a quiet place, far from the noise,
+there was a small tiger named TEGO.
+Not the biggest. Not trying to be.
+But he had something different: curiosity."
+
+Slide 2:
+Title: The Questions
+Text:
+"He kept wondering:
+Why is everything so complicated?
+Why is everyone always rushing?
+It didn’t feel right.
+Like something simpler was missing."
+
+Slide 3:
+Title: The Decision
+Text:
+"One day, he left.
+Not to prove anything.
+Not to compete.
+Just to see for himself…
+and find his own way."
+
+Slide 4:
+Title: The World
+Text:
+"He entered a world full of noise.
+People rushing.
+Decisions made in seconds.
+Everyone chasing something.
+At first… he felt lost."
+
+Slide 5:
+Title: The Change
+Text:
+"But he stayed.
+He explored. He learned. He slowed down.
+The world didn’t get easier—
+but he became calmer.
+And slowly… people noticed."
+
+Slide 6:
+Title: The Community
+Text:
+"He wasn’t perfect. But he was real.
+People gathered around him—
+not for a goal, but for a feeling.
+A space without pressure.
+A place to just be.
+What started alone… became something bigger.
+And this is just the beginning."
+
+Images:
+- Add placeholder image for each slide (I will replace them later)
+
+Design Style:
+- Dark background (#0D0D0D)
+- Orange accents (#FF8C00)
+- White text
+- Soft glow buttons
+- Rounded corners
+
+Technical:
+- Use HTML, CSS, JavaScript only
+- Responsive (mobile friendly)
+- Smooth transitions
+- Clean code
+
+Output:
+Return full working code.
