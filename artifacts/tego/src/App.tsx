@@ -9,6 +9,12 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 
 import tegoLogo from "@assets/tego-logo-nobg.png";
+import storyImg1 from "@assets/ChatGPT_Image_Apr_24,_2026,_10_30_49_PM_1777059091342.png";
+import storyImg2 from "@assets/ChatGPT_Image_Apr_24,_2026,_10_30_53_PM_1777059097061.png";
+import storyImg3 from "@assets/ChatGPT_Image_Apr_24,_2026,_10_31_02_PM_1777059103895.png";
+import storyImg4 from "@assets/ChatGPT_Image_Apr_24,_2026,_10_31_09_PM_1777059108911.png";
+import storyImg5 from "@assets/ChatGPT_Image_Apr_24,_2026,_10_31_14_PM_1777059114279.png";
+import storyImg6 from "@assets/ChatGPT_Image_Apr_24,_2026,_10_31_20_PM_1777059117988.png";
 
 const queryClient = new QueryClient();
 
@@ -29,26 +35,32 @@ const storySlides = [
   {
     title: "The Beginning",
     text: "In a quiet place, far from the noise, there was a small tiger named TEGO.\nNot the biggest. Not trying to be.\nBut he had something different: curiosity.",
+    image: storyImg1,
   },
   {
     title: "The Questions",
     text: "He kept wondering:\nWhy is everything so complicated?\nWhy is everyone always rushing?\nIt didn't feel right.\nLike something simpler was missing.",
+    image: storyImg2,
   },
   {
     title: "The Decision",
     text: "One day, he left.\nNot to prove anything.\nNot to compete.\nJust to see for himself…\nand find his own way.",
+    image: storyImg3,
   },
   {
     title: "The World",
     text: "He entered a world full of noise.\nPeople rushing.\nDecisions made in seconds.\nEveryone chasing something.\nAt first… he felt lost.",
+    image: storyImg4,
   },
   {
     title: "The Change",
     text: "But he stayed.\nHe explored. He learned. He slowed down.\nThe world didn't get easier—\nbut he became calmer.\nAnd slowly… people noticed.",
+    image: storyImg5,
   },
   {
     title: "The Community",
     text: "He wasn't perfect. But he was real.\nPeople gathered around him—\nnot for a goal, but for a feeling.\nA space without pressure.\nA place to just be.\nWhat started alone… became something bigger.\nAnd this is just the beginning.",
+    image: storyImg6,
   },
 ];
 
@@ -107,12 +119,14 @@ function StorySection() {
               isImageRight ? "md:[&>*:first-child]:order-2" : ""
             }`}
           >
-            <div className="relative aspect-square w-full max-w-sm mx-auto rounded-2xl overflow-hidden border border-primary/10 bg-gradient-to-br from-primary/10 via-background to-secondary/10 flex items-center justify-center">
-              <div className="absolute inset-0 bg-noise opacity-30 mix-blend-overlay" />
-              <div className="absolute -inset-10 bg-primary/10 blur-3xl rounded-full" />
-              <span className="relative text-7xl md:text-8xl font-bold text-primary/30 font-display select-none">
-                {String(index + 1).padStart(2, "0")}
-              </span>
+            <div className="relative aspect-[3/2] w-full max-w-md mx-auto rounded-2xl overflow-hidden border border-primary/20 shadow-[0_0_40px_-10px_rgba(255,140,0,0.3)] group">
+              <div className="absolute -inset-10 bg-primary/10 blur-3xl rounded-full pointer-events-none" />
+              <img
+                src={slide.image}
+                alt={slide.title}
+                className="relative w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent pointer-events-none" />
             </div>
 
             <div className="text-center md:text-left space-y-5">
