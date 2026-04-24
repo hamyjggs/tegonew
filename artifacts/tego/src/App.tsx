@@ -534,6 +534,64 @@ function Home() {
         {/* Divider */}
         <div className="w-full h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
 
+        {/* ABOUT */}
+        <motion.section
+          id="about"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={staggerContainer}
+          className="w-full flex justify-center scroll-mt-24"
+        >
+          <div className="relative w-full max-w-6xl bg-card/40 border border-border rounded-[28px] shadow-[0_8px_60px_-20px_rgba(255,140,0,0.15)] p-8 md:p-14 lg:p-20 overflow-hidden">
+            {/* Soft ambient glow */}
+            <div className="pointer-events-none absolute -top-32 -left-32 w-[420px] h-[420px] rounded-full bg-primary/10 blur-[120px]" />
+            <div className="pointer-events-none absolute -bottom-32 -right-32 w-[420px] h-[420px] rounded-full bg-[#FFC857]/5 blur-[120px]" />
+
+            <div className="relative grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
+              {/* Left: text */}
+              <motion.div variants={fadeIn} className="space-y-6 max-w-xl">
+                <div className="text-xs tracking-[0.3em] text-primary uppercase font-medium">About</div>
+                <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight tracking-tight text-glow">
+                  What is TEGO
+                </h2>
+                <div className="h-px w-16 bg-primary/60" />
+                <div className="space-y-5 text-base md:text-lg text-muted-foreground leading-relaxed">
+                  <p>
+                    TEGO is a digital community concept built around simplicity and clarity in a fast-moving space.
+                  </p>
+                  <p>
+                    It provides a structured environment where people can engage, follow, and be part of something developing over time.
+                  </p>
+                  <p>
+                    Instead of focusing on complexity or short-term noise, TEGO is designed to maintain a clear direction and a consistent identity.
+                  </p>
+                  <p className="text-white/90">
+                    The goal is simple: to build a space people recognize, trust, and choose to stay in.
+                  </p>
+                </div>
+              </motion.div>
+
+              {/* Right: mascot */}
+              <motion.div variants={fadeIn} className="relative flex items-center justify-center">
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="w-[80%] h-[80%] rounded-full bg-primary/20 blur-3xl" />
+                </div>
+                <motion.img
+                  src={tegoLogo}
+                  alt="TEGO Tiger"
+                  className="relative w-64 h-64 md:w-80 md:h-80 lg:w-[26rem] lg:h-[26rem] object-contain drop-shadow-[0_10px_40px_rgba(255,140,0,0.35)]"
+                  animate={{ y: [0, -10, 0] }}
+                  transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                />
+              </motion.div>
+            </div>
+          </div>
+        </motion.section>
+
+        {/* Divider */}
+        <div className="w-full h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
+
         {/* STORY CAROUSEL */}
         <StorySection />
 
