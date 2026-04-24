@@ -1,7 +1,17 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaXTwitter, FaTelegram, FaDiscord } from "react-icons/fa6";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Sparkles,
+  Lightbulb,
+  Compass,
+  Layers,
+  Users,
+  Target,
+  Telescope,
+} from "lucide-react";
 import { Switch, Route, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -194,6 +204,261 @@ function scrollToId(id: string) {
   el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+const whitepaperSlides = [
+  {
+    label: "01",
+    title: "Introduction",
+    text: "TEGO is not a product. It is a posture. A small, deliberate movement in a market built on noise. This is the long version of what we believe.",
+    Icon: Sparkles,
+  },
+  {
+    label: "02",
+    title: "The Idea",
+    text: "We started with a simple question: what would crypto look like if it stopped shouting? TEGO is our quiet answer — built around patience, presence, and a community that doesn't need to chase.",
+    Icon: Lightbulb,
+  },
+  {
+    label: "03",
+    title: "Philosophy",
+    text: "Move slow. Stay sharp. Speak less. Real strength is calm. We refuse hype cycles, fake urgency, and inflated promises. TEGO grows the way trees do — steadily, in silence.",
+    Icon: Compass,
+  },
+  {
+    label: "04",
+    title: "Structure",
+    text: "A fixed supply of one billion. Deployed on Ethereum. No hidden allocations, no team unlocks engineered to dilute holders. The ledger is the contract — clear, public, immutable.",
+    Icon: Layers,
+  },
+  {
+    label: "05",
+    title: "Community",
+    text: "TEGO belongs to the people who show up. No insiders. No paid voices. Just a circle of holders who chose presence over speculation. The community is the product.",
+    Icon: Users,
+  },
+  {
+    label: "06",
+    title: "Direction",
+    text: "Listings, partnerships, and integrations will come — but only when they serve the holders. Every step is taken on purpose. We move when it matters, not when the timeline says so.",
+    Icon: Target,
+  },
+  {
+    label: "07",
+    title: "Outlook",
+    text: "TEGO is the beginning of something quieter. A new tone for crypto. A culture, not a coin. The road is long. We are not in a hurry.",
+    Icon: Telescope,
+  },
+];
+
+function WhitepaperSection() {
+  const [index, setIndex] = useState(0);
+  const [direction, setDirection] = useState(0);
+
+  const goTo = (i: number) => {
+    const next = (i + whitepaperSlides.length) % whitepaperSlides.length;
+    setDirection(next > index ? 1 : -1);
+    setIndex(next);
+  };
+  const paginate = (dir: number) => goTo(index + dir);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const el = document.getElementById("whitepaper");
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const inView = rect.top < window.innerHeight * 0.7 && rect.bottom > window.innerHeight * 0.3;
+      if (!inView) return;
+      if (e.key === "ArrowRight") paginate(1);
+      if (e.key === "ArrowLeft") paginate(-1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [index]);
+
+  const slide = whitepaperSlides[index];
+  const isImageRight = index % 2 === 0;
+  const Icon = slide.Icon;
+
+  const variants = {
+    enter: (dir: number) => ({ opacity: 0, x: dir > 0 ? 40 : -40 }),
+    center: { opacity: 1, x: 0 },
+    exit: (dir: number) => ({ opacity: 0, x: dir > 0 ? -40 : 40 }),
+  };
+
+  return (
+    <motion.section
+      id="whitepaper"
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, margin: "-100px" }}
+      variants={fadeIn}
+      className="w-full scroll-mt-24"
+    >
+      <div className="text-center mb-12">
+        <p className="text-sm tracking-[0.3em] text-primary/80 uppercase mb-3 font-medium">
+          Whitepaper
+        </p>
+        <h2 className="text-3xl md:text-4xl text-white font-display">
+          The long version, told slowly.
+        </h2>
+      </div>
+
+      <div className="relative bg-card/30 border border-border rounded-3xl overflow-hidden backdrop-blur-sm min-h-[560px] md:min-h-[480px]">
+        {/* Ambient glow following slide */}
+        <motion.div
+          key={`glow-${index}`}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1 }}
+          className="absolute inset-0 pointer-events-none"
+        >
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px]" />
+        </motion.div>
+
+        <div className="relative h-full p-8 md:p-14 flex items-center">
+          <AnimatePresence mode="wait" custom={direction}>
+            <motion.div
+              key={index}
+              custom={direction}
+              variants={variants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              className={`grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center w-full ${
+                isImageRight ? "" : "md:[&>*:first-child]:order-2"
+              }`}
+            >
+              {/* Text */}
+              <div className="text-center md:text-left space-y-6">
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.2, duration: 0.6 }}
+                  className="text-xs tracking-[0.4em] text-primary uppercase font-medium"
+                >
+                  Chapter {slide.label}
+                </motion.div>
+                <motion.h3
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.3, duration: 0.7 }}
+                  className="text-4xl md:text-5xl lg:text-6xl text-white font-display tracking-tight leading-[1.05]"
+                >
+                  {slide.title}
+                </motion.h3>
+                <motion.p
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.45, duration: 0.7 }}
+                  className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-md mx-auto md:mx-0"
+                >
+                  {slide.text}
+                </motion.p>
+              </div>
+
+              {/* Visual */}
+              <div className="relative aspect-square w-full max-w-sm mx-auto flex items-center justify-center">
+                <motion.div
+                  animate={{ y: [0, -14, 0] }}
+                  transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                  className="relative w-full h-full flex items-center justify-center"
+                >
+                  {/* Outer ring */}
+                  <motion.div
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+                    className="absolute inset-4 border border-primary/15 rounded-full"
+                  />
+                  {/* Mid ring */}
+                  <motion.div
+                    animate={{ rotate: -360 }}
+                    transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+                    className="absolute inset-12 border border-primary/25 rounded-full"
+                  />
+                  {/* Glow disc */}
+                  <div className="absolute inset-20 rounded-full bg-gradient-to-br from-primary/30 via-primary/10 to-transparent blur-2xl" />
+                  {/* Icon core */}
+                  <div className="relative w-28 h-28 md:w-32 md:h-32 rounded-full bg-card/80 border border-primary/40 backdrop-blur-md flex items-center justify-center shadow-[0_0_60px_-10px_rgba(255,140,0,0.6)]">
+                    <Icon className="w-12 h-12 md:w-14 md:h-14 text-primary" strokeWidth={1.4} />
+                  </div>
+                  {/* Floating dots */}
+                  <motion.div
+                    animate={{ y: [0, -8, 0], opacity: [0.4, 1, 0.4] }}
+                    transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                    className="absolute top-6 right-10 w-1.5 h-1.5 rounded-full bg-primary"
+                  />
+                  <motion.div
+                    animate={{ y: [0, -10, 0], opacity: [0.3, 0.9, 0.3] }}
+                    transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+                    className="absolute bottom-10 left-6 w-1 h-1 rounded-full bg-secondary"
+                  />
+                  <motion.div
+                    animate={{ y: [0, -6, 0], opacity: [0.5, 1, 0.5] }}
+                    transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+                    className="absolute bottom-16 right-16 w-1 h-1 rounded-full bg-primary/70"
+                  />
+                </motion.div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        {/* Arrows */}
+        <button
+          aria-label="Previous chapter"
+          onClick={() => paginate(-1)}
+          className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-background/60 border border-border text-foreground flex items-center justify-center transition-all duration-300 hover:border-primary/50 hover:bg-primary/10 hover:text-primary backdrop-blur-md"
+        >
+          <ChevronLeft className="w-5 h-5" />
+        </button>
+        <button
+          aria-label="Next chapter"
+          onClick={() => paginate(1)}
+          className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-background/60 border border-border text-foreground flex items-center justify-center transition-all duration-300 hover:border-primary/50 hover:bg-primary/10 hover:text-primary backdrop-blur-md"
+        >
+          <ChevronRight className="w-5 h-5" />
+        </button>
+
+        {/* Vertical progress on desktop */}
+        <div className="hidden md:flex absolute right-6 top-1/2 -translate-y-1/2 flex-col gap-3 z-10">
+          {whitepaperSlides.map((s, i) => (
+            <button
+              key={i}
+              aria-label={`Go to ${s.title}`}
+              onClick={() => goTo(i)}
+              className={`group relative w-2 h-2 rounded-full transition-all duration-300 ${
+                i === index ? "bg-primary shadow-[0_0_10px_rgba(255,140,0,0.7)]" : "bg-border hover:bg-muted-foreground"
+              }`}
+            >
+              <span className="absolute right-5 top-1/2 -translate-y-1/2 text-xs text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+                {s.title}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Horizontal dots on mobile */}
+      <div className="flex md:hidden items-center justify-center gap-2 mt-6">
+        {whitepaperSlides.map((_, i) => (
+          <button
+            key={i}
+            aria-label={`Go to chapter ${i + 1}`}
+            onClick={() => goTo(i)}
+            className={`h-1.5 rounded-full transition-all duration-300 ${
+              i === index ? "w-8 bg-primary shadow-[0_0_10px_rgba(255,140,0,0.6)]" : "w-2 bg-border"
+            }`}
+          />
+        ))}
+      </div>
+
+      <div className="text-center mt-10 text-xs text-muted-foreground/70 tracking-wider hidden md:block">
+        Use ← → keys to navigate
+      </div>
+    </motion.section>
+  );
+}
+
 function Home() {
   const [signalState, setSignalState] = useState<"idle" | "showing">("idle");
   const [signalMessage, setSignalMessage] = useState("");
@@ -297,6 +562,12 @@ function Home() {
         {/* Divider */}
         <div className="w-full h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
 
+        {/* WHITEPAPER EXPERIENCE */}
+        <WhitepaperSection />
+
+        {/* Divider */}
+        <div className="w-full h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
+
         {/* TOKEN INFO */}
         <motion.section 
           initial="hidden"
@@ -322,26 +593,6 @@ function Home() {
             </motion.div>
           </div>
         </motion.section>
-
-        {/* WHITEPAPER */}
-        <motion.section 
-          id="whitepaper"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={fadeIn}
-          className="w-full flex flex-col items-center justify-center py-10 scroll-mt-24"
-        >
-          <button className="px-10 py-5 bg-card border border-primary/20 text-white rounded-2xl font-bold tracking-wide transition-all duration-300 hover:border-primary hover:bg-primary/10 hover:-translate-y-1 hover:shadow-[0_0_40px_-10px_rgba(255,140,0,0.3)] active:translate-y-0 group flex items-center gap-3">
-            <span>Download Whitepaper</span>
-            <svg className="w-5 h-5 text-primary group-hover:translate-y-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-            </svg>
-          </button>
-        </motion.section>
-
-        {/* Divider */}
-        <div className="w-full h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
 
         {/* TEGO SIGNAL */}
         <motion.section 
