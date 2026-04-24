@@ -227,14 +227,18 @@ function Home() {
       {/* Top-left social buttons */}
       <div className="fixed top-4 left-4 md:top-6 md:left-6 z-50 flex items-center gap-2">
         <a
-          href="#"
+          href="https://t.me/TEGOTiger"
+          target="_blank"
+          rel="noopener noreferrer"
           aria-label="Telegram"
           className="w-10 h-10 rounded-full bg-card/70 border border-border backdrop-blur-md flex items-center justify-center text-muted-foreground transition-all duration-300 hover:text-primary hover:border-primary/50 hover:bg-primary/10 hover:-translate-y-0.5 hover:shadow-[0_0_20px_-5px_rgba(255,140,0,0.5)]"
         >
           <FaTelegram className="w-4 h-4" />
         </a>
         <a
-          href="#"
+          href="https://x.com/TegoTheTiger"
+          target="_blank"
+          rel="noopener noreferrer"
           aria-label="X / Twitter"
           className="w-10 h-10 rounded-full bg-card/70 border border-border backdrop-blur-md flex items-center justify-center text-muted-foreground transition-all duration-300 hover:text-primary hover:border-primary/50 hover:bg-primary/10 hover:-translate-y-0.5 hover:shadow-[0_0_20px_-5px_rgba(255,140,0,0.5)]"
         >
@@ -397,13 +401,29 @@ function Home() {
           className="w-full flex flex-col items-center pt-10 pb-10 gap-12 scroll-mt-24"
         >
           <motion.div variants={fadeIn} className="flex items-center gap-8">
-            <a href="#" className="text-muted-foreground hover:text-primary transition-colors duration-300 hover:drop-shadow-[0_0_15px_rgba(255,140,0,0.8)]">
+            <a
+              href="https://x.com/TegoTheTiger"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="X / Twitter"
+              className="text-muted-foreground hover:text-primary transition-colors duration-300 hover:drop-shadow-[0_0_15px_rgba(255,140,0,0.8)]"
+            >
               <FaXTwitter className="w-8 h-8" />
             </a>
-            <a href="#" className="text-muted-foreground hover:text-primary transition-colors duration-300 hover:drop-shadow-[0_0_15px_rgba(255,140,0,0.8)]">
+            <a
+              href="https://t.me/TEGOTiger"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Telegram"
+              className="text-muted-foreground hover:text-primary transition-colors duration-300 hover:drop-shadow-[0_0_15px_rgba(255,140,0,0.8)]"
+            >
               <FaTelegram className="w-8 h-8" />
             </a>
-            <a href="#" className="text-muted-foreground hover:text-primary transition-colors duration-300 hover:drop-shadow-[0_0_15px_rgba(255,140,0,0.8)]">
+            <a
+              href="#"
+              aria-label="Discord (coming soon)"
+              className="text-muted-foreground hover:text-primary transition-colors duration-300 hover:drop-shadow-[0_0_15px_rgba(255,140,0,0.8)]"
+            >
               <FaDiscord className="w-8 h-8" />
             </a>
           </motion.div>
