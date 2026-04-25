@@ -1,0 +1,13 @@
+[build]
+  base = ""
+  command = "corepack enable && pnpm install --frozen-lockfile=false && pnpm --filter @workspace/tego build"
+  publish = "artifacts/tego/dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+  NPM_FLAGS = "--version"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
